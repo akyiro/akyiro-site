@@ -4358,7 +4358,7 @@ sizePanel();window.addEventListener('resize',sizePanel)
             </div>
             <div class="ep-controls">
               <p class="ep-current" id="epCurrent" aria-live="polite">01 / 06 — the ERA</p>
-              <button type="button" id="epAutoplay" role="switch" aria-checked="false" aria-label="Autoplay visualiser on track selection">autoplay <b aria-hidden="true">off</b></button>
+              <button type="button" id="epAutoplay" role="switch" aria-checked="true" aria-label="Autoplay visualiser on track selection">autoplay <b aria-hidden="true">on</b></button>
             </div>
             <div class="track-heading module-label">// tracklist</div><div class="ep-tracklist" aria-label="EP visualisers"></div>
 <div class="ep-listen" aria-labelledby="epListenTitle">
@@ -5301,8 +5301,8 @@ const brand=document.querySelector('.brand'),logo=brand.querySelector('img');
     });
     const autoplaySwitch = document.getElementById('epAutoplay');
     const autoplayKey = 'akyiro.ep.autoplay';
-    let autoplayEnabled = false;
-    try { autoplayEnabled = localStorage.getItem(autoplayKey) === 'on'; } catch {}
+    let autoplayEnabled = true;
+    try { autoplayEnabled = localStorage.getItem(autoplayKey) !== 'off'; } catch {}
     function syncAutoplay() {
       const mode = autoplayEnabled ? 'on' : 'off';
       autoplaySwitch.setAttribute('aria-checked', String(autoplayEnabled));
