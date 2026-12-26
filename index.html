@@ -4045,7 +4045,7 @@
     .release-dossier__links.is-three .release-dossier__link:last-child { grid-column: 1 / -1; }
 
     /* v87: EP release + one on-demand player, six track selectors. */
-    #ep-visualisers { scroll-margin-top: 24px; }
+    #ep-visualizers { scroll-margin-top: 24px; }
     .release-info .ep-metadata { display: block !important; line-height: 2; margin: 14px 0 18px; }
     .ep-controls {display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;gap:8px;margin:3px 0}
     #epAutoplay {display:inline-flex;align-items:center;flex:none;gap:6px;min-height:30px;padding:0 2px 0 6px;border:0;background:transparent;color:#cbb6df;font:500 9px/1 var(--ui);letter-spacing:.11em;text-transform:uppercase;cursor:pointer}
@@ -4067,14 +4067,14 @@
 /* v89: v87 proportions, with numeric track rail beside the player only. */
 @media (min-width:961px) {
  .page { width: min(758px, calc(100vw - 80px)); }
- #ep-visualisers { display: grid !important; grid-template-columns: minmax(0,1fr) 44px; gap: 8px 10px; }
- #ep-visualisers > .module-label { grid-column: 1 / -1; margin-bottom: 0; }
- #ep-visualisers > .release-video-card { grid-column: 1; grid-row: 2; width: 100%; min-width: 0; }
- #ep-visualisers > .ep-tracklist { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; grid-template-rows: repeat(6,1fr); gap: 6px; }
- #ep-visualisers .ep-track { min-height: 0; padding: 0; justify-content: center; }
- #ep-visualisers .ep-track b { font-size: 11px; }
- #ep-visualisers .ep-track span { display: none; }
- #ep-visualisers > .ep-controls { grid-column: 1; margin: -4px 0; }
+ #ep-visualizers { display: grid !important; grid-template-columns: minmax(0,1fr) 44px; gap: 8px 10px; }
+ #ep-visualizers > .module-label { grid-column: 1 / -1; margin-bottom: 0; }
+ #ep-visualizers > .release-video-card { grid-column: 1; grid-row: 2; width: 100%; min-width: 0; }
+ #ep-visualizers > .ep-tracklist { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; grid-template-rows: repeat(6,1fr); gap: 6px; }
+ #ep-visualizers .ep-track { min-height: 0; padding: 0; justify-content: center; }
+ #ep-visualizers .ep-track b { font-size: 11px; }
+ #ep-visualizers .ep-track span { display: none; }
+ #ep-visualizers > .ep-controls { grid-column: 1; margin: -4px 0; }
 }
 
 /* v90: streaming destinations follow the selected track, never hover. */
@@ -4337,8 +4337,8 @@ sizePanel();window.addEventListener('resize',sizePanel)
             </div>
           </div>
           </div></div>
-<div class="release-video latest-visualizer" id="ep-visualisers">
-            <div class="module-label">// EP visualisers</div>
+<div class="release-video latest-visualizer" id="ep-visualizers">
+            <div class="module-label">// EP visualizers</div>
             <div class="release-video-card scan-target" data-video-id="ZUudwsBy6nU" data-visualizer-title="akyiro - the ERA (visualizer)" data-scan-title="THE ERA // VISUALIZER" data-scan-lines="SOURCE: YOUTUBE|STATUS: READY|RELEASE: THE LAST FLOWER|TRACK: 1/6|ACTION: INITIALIZE VISUALIZER">
               <div class="release-video-card__inner">
                 <div class="yt-top">
@@ -4358,9 +4358,9 @@ sizePanel();window.addEventListener('resize',sizePanel)
             </div>
             <div class="ep-controls">
               <p class="ep-current" id="epCurrent" aria-live="polite">01 / 06 — the ERA</p>
-              <button type="button" id="epAutoplay" role="switch" aria-checked="true" aria-label="Autoplay visualiser on track selection">autoplay <b aria-hidden="true">on</b></button>
+              <button type="button" id="epAutoplay" role="switch" aria-checked="true" aria-label="Autoplay visualizer on track selection">autoplay <b aria-hidden="true">on</b></button>
             </div>
-            <div class="track-heading module-label">// tracklist</div><div class="ep-tracklist" aria-label="EP visualisers"></div>
+            <div class="track-heading module-label">// tracklist</div><div class="ep-tracklist" aria-label="EP visualizers"></div>
 <div class="ep-listen" aria-labelledby="epListenTitle">
               <div class="ep-listen-title" id="epListenTitle" aria-live="polite">// listen to: 01 — the ERA</div>
               <div class="ep-listen-links">
@@ -4472,7 +4472,7 @@ sizePanel();window.addEventListener('resize',sizePanel)
       }
 
       const iframe = document.createElement('iframe');
-      if(card.closest('#ep-visualisers')){
+      if(card.closest('#ep-visualizers')){
         iframe.addEventListener('load',()=>{
           const send=data=>iframe.contentWindow?.postMessage(JSON.stringify(data),'https://www.youtube-nocookie.com');
           send({event:'listening',id:'akyiro'});
@@ -5287,9 +5287,9 @@ const brand=document.querySelector('.brand'),logo=brand.querySelector('img');
     }
   </script>
 <script>
-    // Track streaming URLs are separate from the original visualiser video IDs.
+    // Track streaming URLs are separate from the original visualizer video IDs.
     const epTracks = [["the ERA", "ZUudwsBy6nU"], ["blooming in the darkness", "Izc-Fn3tnZo"], ["the last orchid", "Y9iE4OPWao0"], ["empty loneliness", "lCjEFpJ58uc"], ["chaos in life", "d5dfOxYOSsQ"], ["Loudness ERA", "4gerCcLqMts"]];
-    const epCard = document.querySelector('#ep-visualisers .release-video-card');
+    const epCard = document.querySelector('#ep-visualizers .release-video-card');
     const epFacade = epCard.innerHTML;
     const epList = document.querySelector('.ep-tracklist');
     let epSelected = 0;
@@ -5308,7 +5308,7 @@ const brand=document.querySelector('.brand'),logo=brand.querySelector('img');
       autoplaySwitch.setAttribute('aria-checked', String(autoplayEnabled));
       autoplaySwitch.querySelector('b').textContent = mode;
       epList.querySelectorAll('.ep-track').forEach((item, i) => {
-        const action = autoplayEnabled ? 'Play visualiser' : 'Select track';
+        const action = autoplayEnabled ? 'Play visualizer' : 'Select track';
         item.setAttribute('aria-label', action + ': ' + epTracks[i][0]);
         item.dataset.scanLines = 'EP: THE LAST FLOWER|TRACK: ' + String(i+1).padStart(2,'0') + ' / 06|SOURCE: YOUTUBE|ACTION: ' + action.toUpperCase();
       });
@@ -5344,11 +5344,11 @@ const brand=document.querySelector('.brand'),logo=brand.querySelector('img');
           epList.classList.remove('playing');epCard.innerHTML = epFacade;
           epCard.classList.remove('has-player','embed-unavailable');
           epCard.dataset.videoId = videoId;
-          epCard.dataset.visualizerTitle = 'akyiro - ' + title + ' (visualiser)';
-          epCard.dataset.scanTitle = title.toUpperCase() + ' // VISUALISER';
-          epCard.dataset.scanLines = 'SOURCE: YOUTUBE|RELEASE: THE LAST FLOWER|TRACK: ' + (index+1) + '/6|ACTION: PLAY VISUALISER';
+          epCard.dataset.visualizerTitle = 'akyiro - ' + title + ' (visualizer)';
+          epCard.dataset.scanTitle = title.toUpperCase() + ' // VISUALIZER';
+          epCard.dataset.scanLines = 'SOURCE: YOUTUBE|RELEASE: THE LAST FLOWER|TRACK: ' + (index+1) + '/6|ACTION: PLAY VISUALIZER';
           epCard.querySelector('.yt-title').textContent = epCard.dataset.visualizerTitle;
-          epCard.querySelector('[data-visualizer-launch]').setAttribute('aria-label', 'Play ' + title + ' visualiser');
+          epCard.querySelector('[data-visualizer-launch]').setAttribute('aria-label', 'Play ' + title + ' visualizer');
           const direct = epCard.querySelector('.visualizer-youtube-link');
           direct.href = 'https://www.youtube.com/watch?v=' + videoId;
           direct.setAttribute('aria-label', 'Watch ' + title + ' on YouTube');
